@@ -1,8 +1,8 @@
-import http from "node:http";
+import http from "node:http";\nimport { timingSafeEqual } from "node:crypto";
 
 const PORT = Number(process.env.PORT || 8080);
 const API_BASE = "https://api.pr.social/api/v1";
-const API_TOKEN = process.env.PR_SOCIAL_API_TOKEN || "";
+const API_TOKEN = process.env.PR_SOCIAL_API_TOKEN || "";\nconst APP_ACCESS_KEY = process.env.APP_ACCESS_KEY || "";
 const WINDOW_MS = 60_000;
 const MAX_REQUESTS = 60;
 const requests = new Map();
