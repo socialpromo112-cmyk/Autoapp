@@ -22,7 +22,7 @@ class MainActivity : Activity() {
     private lateinit var serviceSummary: TextView
     private lateinit var accountsSummary: TextView
     private lateinit var taskList: TextView
-    private lateinit var backendInput: EditText
+    private lateinit var backendInput: EditText\n    private lateinit var accessKeyInput: EditText
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -112,7 +112,7 @@ class MainActivity : Activity() {
             status.setTextColor(Color.rgb(255, 190, 80))
             return
         }
-        getPreferences(MODE_PRIVATE).edit().putString("backend_url", base).apply()
+        val accessKey = accessKeyInput.text.toString().trim()\n        if (accessKey.isBlank()) {\n            status.text = "●  Enter the backend access key first"\n            status.setTextColor(Color.rgb(255, 190, 80))\n            return\n        }\n        getPreferences(MODE_PRIVATE).edit().putString("backend_url", base).putString("app_access_key", accessKey).apply()
         status.text = "●  Connecting securely..."
         status.setTextColor(Color.LTGRAY)
         Thread {
@@ -122,7 +122,7 @@ class MainActivity : Activity() {
                     requestMethod = "GET"
                     connectTimeout = 12000
                     readTimeout = 20000
-                    setRequestProperty("Accept", "application/json")
+                    setRequestProperty("Accept", "application/json")\n                    setRequestProperty("X-App-Key", accessKey)
                 }
                 val code = connection.responseCode
                 val stream = if (code in 200..299) connection.inputStream else connection.errorStream
